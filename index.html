@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>給你的一份小小感謝 💗</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 22px; font-family: "Noto Sans TC", "PingFang TC", sans-serif;
+    color: #604b55; background: linear-gradient(145deg,#fff5f7,#fce8ef 55%,#f7eafa);
+  }
+  .game {
+    width: min(100%, 520px); background: rgba(255,255,255,.88);
+    border: 1px solid #fff; border-radius: 28px; padding: 28px 22px;
+    box-shadow: 0 18px 50px rgba(173,112,139,.16); text-align: center;
+  }
+  .tag { color:#c17c98; font-size:12px; letter-spacing:3px; }
+  h1 { font-size: clamp(25px,6vw,34px); margin: 10px 0; color:#a85e7e; }
+  p { line-height:1.85; }
+  .intro { margin: 8px auto 20px; max-width:360px; }
+  .progress { height:8px; background:#f6e4eb; border-radius:99px; overflow:hidden; margin:20px 0; }
+  .bar { height:100%; width:0; background:linear-gradient(90deg,#e8a8bf,#c88bb5); transition:width .35s; }
+  .cards { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:20px 0; }
+  .card {
+    min-height:116px; border:1.5px solid #f2d6e1; background:#fff8fb;
+    border-radius:18px; padding:15px 10px; color:#9e6480; cursor:pointer;
+    font:inherit; transition:transform .18s, background .2s, border .2s;
+  }
+  .card:hover { transform:translateY(-3px); }
+  .card:disabled { cursor:default; background:#fff0f5; border-color:#e8b6ca; }
+  .emoji { display:block; font-size:28px; margin-bottom:8px; }
+  .message {
+    min-height:78px; background:#fff6f9; border-radius:16px; padding:15px;
+    color:#795768; margin:14px 0; display:flex; align-items:center; justify-content:center;
+  }
+  .btn {
+    border:0; border-radius:999px; padding:12px 25px; color:white;
+    background:linear-gradient(100deg,#d991ad,#bd85b5); font-size:15px;
+    cursor:pointer; box-shadow:0 7px 16px rgba(190,125,158,.2);
+  }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .final { display:none; animation:pop .5s ease; }
+  .final h2 { color:#a85e7e; font-size:26px; }
+  .heart { font-size:42px; margin:8px; animation:beat 1.2s infinite; }
+  .small { color:#b58a9d; font-size:12px; margin-top:18px; }
+  @keyframes pop { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+  @keyframes beat { 50%{transform:scale(1.12)} }
+</style>
+</head>
+<body>
+<main class="game">
+  <section id="play">
+    <div class="tag">A LITTLE THANK YOU</div>
+    <h1>給你的一份小小感謝 💗</h1>
+    <p class="intro">嘿！今天想讓你玩一個很簡單的小遊戲。<br>點開下面的 4 張小卡片，收下我想對你說的話吧！</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="cards" id="cards">
+      <button class="card" data-i="0"><span class="emoji">🎀</span>打開小卡 1</button>
+      <button class="card" data-i="1"><span class="emoji">⭐</span>打開小卡 2</button>
+      <button class="card" data-i="2"><span class="emoji">🧸</span>打開小卡 3</button>
+      <button class="card" data-i="3"><span class="emoji">🌷</span>打開小卡 4</button>
+    </div>
+    <div class="message" id="message">每打開一張卡片，就會解鎖一句感謝！</div>
+    <button class="btn" id="finish" disabled>收下最後的感謝 💌</button>
+    <div class="small">小提醒：四張卡片都打開後，就能看到最後的驚喜。</div>
+  </section>
+
+  <section class="final" id="final">
+    <div class="heart">💗</div>
+    <div class="tag">TO MY DEAR FRIEND</div>
+    <h2>謝謝你一直都在！</h2>
+    <p>
+      謝謝你陪我當了這麼久的好朋友。<br>
+      謝謝你一直對我很好，也謝謝你總是願意陪我玩。<br><br>
+      很多時候可能只是一起聊天、一起玩遊戲，<br>
+      但對我來說，這些都是很珍貴、很開心的回憶。<br><br>
+      能認識你、和你當朋友，真的很幸運！<br>
+      希望我們以後也可以一直玩、一直分享生活，<br>
+      繼續累積更多好玩的回憶！<br><br>
+      <strong>總之，真的很謝謝你！你是很棒的朋友 💗</strong>
+    </p>
+    <div class="heart">🌷✨</div>
+    <button class="btn" onclick="location.reload()">再玩一次</button>
+  </section>
+</main>
+<script>
+const lines = [
+  "謝謝你陪我當這麼久的好朋友，有你在真的很好！💗",
+  "謝謝你一直都對我很好，很多小小的照顧我都有放在心上。🎀",
+  "謝謝你一直願意陪我玩，不管玩什麼，有你一起都更有趣！🎮",
+  "謝謝你帶給我這麼多開心的回憶，希望我們可以一直當好朋友！⭐"
+];
+const cards = [...document.querySelectorAll(".card")];
+let opened = 0;
+cards.forEach(card => card.addEventListener("click", () => {
+  const i = Number(card.dataset.i);
+  if (card.disabled) return;
+  card.disabled = true;
+  card.innerHTML = `<span class="emoji">${["💗","✨","🎮","🌷"][i]}</span>已解鎖！`;
+  opened++;
+  document.getElementById("message").textContent = lines[i];
+  document.getElementById("bar").style.width = (opened * 25) + "%";
+  if (opened === 4) {
+    document.getElementById("finish").disabled = false;
+    document.getElementById("message").textContent = "四份感謝都收集完成啦！最後還有一段話想送給你 💌";
+  }
+}));
+document.getElementById("finish").addEventListener("click", () => {
+  document.getElementById("play").style.display = "none";
+  document.getElementById("final").style.display = "block";
+});
+</script>
+</body>
+</html>
